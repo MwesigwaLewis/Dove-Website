@@ -84,7 +84,7 @@ export const DEFAULT_CONTENT = {
   introText:
     "Dove Lawns sits in Gayaza–Bulamu with outdoor space for wedding receptions, introductions, birthdays, meetings and family days, plus rooms for guests who want to stay nearby.",
   aboutText:
-    "We host celebrations and overnight stays in Gayaza–Bulamu, Wakiso. The setup is practical: green space for your event, clean rooms with private bathrooms, and rates you can ask about without pressure.",
+    "Dove Lawns and Accommodation Ltd was founded with a simple vision: to create a space where people could escape the noise and stress of everyday life. Located in the peaceful village of Bulamu, Gayaza, in Wakiso District, our venue offers a rare combination of natural beauty, practical amenities, and warm hospitality.\n\nWhat started as a dream to share the tranquility of our land has grown into a beloved venue for weddings, church gatherings, family celebrations, and peaceful getaways. The white dove in our logo symbolizes peace, purity, and the serene experience we strive to provide every guest.\n\nOver the years, we've hosted countless memorable events — from intimate wedding ceremonies to large church crusades, from family reunions to corporate retreats. Each event has taught us something new, and we've continuously improved our facilities and services to better serve our community.",
   lawnsIntro:
     "Use the lawns for the occasion you have in mind — ceremonies, receptions, parties, meetings or photos. We keep the space flexible so your day can take shape.",
   lawnUses: [
@@ -115,11 +115,10 @@ export const DEFAULT_CONTENT = {
     "Parking",
   ],
   coreValues: [
-    "Warm hospitality",
-    "Comfort",
-    "Flexibility",
-    "Clean surroundings",
-    "Good value",
+    "Hospitality First",
+    "Nature-Centered",
+    "Community Focused",
+    "Quality & Value",
   ],
   contact: {
     warden: PHONE_DISPLAY,
