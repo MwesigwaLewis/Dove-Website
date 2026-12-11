@@ -1,0 +1,125 @@
+export const PLACEHOLDER_IMAGES = {
+  hero: "https://images.unsplash.com/photo-1562774053-701939374585?w=1920&q=80",
+  about: "https://raw.githubusercontent.com/MwesigwaLewis/Hostel/refs/heads/main/lib/pictures/about.jpg?token=GHSAT0AAAAAAD6HQIIC6SVIWW43QL2LYSDW2SD7YQA",
+  accommodation: "https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=1200&q=80",
+  meals: "https://images.unsplash.com/photo-1547592180-85f173990554?w=1200&q=80",
+  studentLife: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&q=80",
+  recreation: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1200&q=80",
+  facilities: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&q=80",
+  contact: "https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1200&q=80",
+  dormRoom: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=800&q=80",
+  computerLab: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80",
+  dining: "https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80",
+  football: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&q=80",
+  study: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=800&q=80",
+};
+
+export const NAV_LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/accommodation", label: "Accommodation" },
+  { href: "/meals-laundry", label: "Meals & Laundry" },
+  { href: "/student-life", label: "Student Life" },
+  { href: "/recreation", label: "Recreation" },
+  { href: "/facilities", label: "Facilities" },
+  { href: "/fees", label: "Fees" },
+  { href: "/admissions", label: "Admissions" },
+  { href: "/contact", label: "Contact" },
+];
+
+export const DEFAULT_IMAGES = {
+  hero: PLACEHOLDER_IMAGES.hero,
+  about: PLACEHOLDER_IMAGES.about,
+  accommodation: PLACEHOLDER_IMAGES.accommodation,
+  meals: PLACEHOLDER_IMAGES.meals,
+  studentLife: PLACEHOLDER_IMAGES.studentLife,
+  recreation: PLACEHOLDER_IMAGES.recreation,
+  facilities: PLACEHOLDER_IMAGES.facilities,
+  contact: PLACEHOLDER_IMAGES.contact,
+  gallery: [
+    { src: PLACEHOLDER_IMAGES.dormRoom, caption: "Dorm Room" },
+    { src: PLACEHOLDER_IMAGES.computerLab, caption: "Computer Lab" },
+    { src: PLACEHOLDER_IMAGES.dining, caption: "Dining" },
+    { src: PLACEHOLDER_IMAGES.study, caption: "Study" },
+    { src: PLACEHOLDER_IMAGES.football, caption: "Football" },
+    { src: PLACEHOLDER_IMAGES.accommodation, caption: "Accommodation" },
+    { src: PLACEHOLDER_IMAGES.about, caption: "About" },
+  ],
+};
+
+export const DEFAULT_CONTENT = {
+  heroTitle: "Good Turn Boys Hostel",
+  heroSubtitle: "A safe, disciplined, and supportive home for Mengo Senior School boys.",
+  introText: "Good Turn Boys Hostel provides a structured and supportive living environment exclusively for students of Mengo Senior School. Located on Namirembe Hill within walking distance of the school, the hostel balances discipline, comfort, and academic focus.",
+  aboutText: "Good Turn Boys Hostel is a residential home for boys of Mengo Senior School. It is built on values of discipline, responsibility, academic excellence, and personal growth. The hostel provides a home-like environment where students are guided but not overly restricted, allowing them to develop independence while maintaining structure.",
+  coreValues: ["Discipline", "Academic excellence", "Responsibility", "Respect", "Spiritual growth"],
+  accommodation: [
+    "Shared dormitory rooms",
+    "8–12 students per room",
+    "Bunk beds",
+    "Non-self-contained rooms",
+    "Daily cleaning by hostel staff",
+    "Students encouraged to maintain cleanliness"
+  ],
+  meals: [
+    "Breakfast and supper daily",
+    "Lunch taken at school",
+    "Full meals provided on non-school days",
+    "Catering services with balanced nutrition",
+    "Clean drinking water always available"
+  ],
+  laundry: [
+    "Uniforms washed daily by hostel staff (included in fees)",
+    "Casual clothes washed by students",
+    "Washing machines used for efficiency"
+  ],
+  studentLife: [
+    "O-Level: compulsory evening prep",
+    "A-Level: optional but recommended prep",
+    "Phones and laptops allowed for A-Level students (personal responsibility)",
+    "O-Level laptop use restricted to computer lab",
+    "Visitors allowed daily",
+    "Friday night fellowship service",
+    "Balanced discipline (not overly strict, home-like environment)"
+  ],
+  recreation: [
+    "Saturday daytime activities for lower school students",
+    "Saturday night entertainment for all students",
+    "DStv access for football matches, movies, and series",
+    "Social bonding and relaxation encouraged"
+  ],
+  facilities: [
+    "Computer lab for academic use",
+    "WiFi available throughout hostel",
+    "Study-friendly environment",
+    "Supervised technology use for O-Level students"
+  ],
+  fees: {
+    total: "UGX 760,000",
+    includes: [
+      "Accommodation",
+      "Meals",
+      "Laundry (uniforms)",
+      "WiFi",
+      "Computer lab access",
+      "General hostel services"
+    ]
+  },
+  admissions: [
+    "Only Mengo Senior School students accepted",
+    "First come, first served basis",
+    "No online application",
+    "Physical registration required at hostel",
+    "Admission depends on availability"
+  ],
+  contact: {
+    warden: "+256761299733",
+    email: "mwesigwalewis@centralhub.space",
+    location: "Namirembe Hill near Mengo Senior School"
+  },
+  announcements: "Welcome to Good Turn Boys Hostel! Admissions for the new term are now open. Please visit the hostel for registration.",
+  news: [
+    { title: "New Term Opening", date: "2026-01-15", content: "The hostel reopens for the new academic term. All students are welcome back." },
+    { title: "WiFi Upgrade Complete", date: "2025-12-20", content: "High-speed internet has been installed across all dormitories and common areas." }
+  ]
+};

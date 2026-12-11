@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dove-cyan: #00dfe8;
+  --dove-cyan-soft: #dff8f9;
+  --dove-green: #0b3d2e;
+  --dove-green-2: #14563f;
+  --dove-ink: #1a2e26;
+  --dove-muted: #5c6e66;
+  --dove-surface: #f3f6f4;
+  --dove-paper: #fafbfa;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Karla", "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--dove-ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(0, 223, 232, 0.08), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(11, 61, 46, 0.05), transparent 50%),
+    var(--dove-paper);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: rgba(0, 223, 232, 0.35);
+  color: var(--dove-green);
+}
+
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-none px-5 sm:px-8 lg:px-10 2xl:px-16;
+  }
+
+  .eyebrow {
+    @apply text-[0.7rem] font-semibold uppercase tracking-[0.22em];
+    color: var(--dove-green-2);
+  }
+
+  .section-title {
+    @apply mt-3 text-3xl leading-[1.12] sm:text-4xl lg:text-[2.75rem];
+    color: var(--dove-green);
+  }
+
+  .section-copy {
+    @apply mt-4 max-w-2xl text-base leading-7 sm:text-lg;
+    color: var(--dove-muted);
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-sm font-semibold tracking-wide transition duration-200;
+    background: var(--dove-green);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--dove-green-2);
+  }
+
+  .btn-cyan {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 text-sm font-semibold tracking-wide transition duration-200;
+    background: var(--dove-cyan);
+    color: var(--dove-green);
+  }
+
+  .btn-cyan:hover {
+    filter: brightness(0.97);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border px-6 py-3.5 text-sm font-semibold tracking-wide transition duration-200;
+    border-color: rgba(11, 61, 46, 0.28);
+    color: var(--dove-green);
+    background: transparent;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--dove-green);
+    background: rgba(11, 61, 46, 0.04);
+  }
+
+  .btn-on-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-white/35 px-6 py-3.5 text-sm font-semibold tracking-wide text-white transition duration-200;
+  }
+
+  .btn-on-dark:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .text-link {
+    @apply font-semibold text-dove-green underline decoration-dove-cyan/80 decoration-2 underline-offset-[5px] transition;
+  }
+
+  .text-link:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  .divider-list > * + * {
+    border-top: 1px solid rgba(11, 61, 46, 0.12);
+  }
+
+  .reveal {
+    animation: dove-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .reveal-delay-1 {
+    animation-delay: 0.12s;
+  }
+
+  .reveal-delay-2 {
+    animation-delay: 0.24s;
+  }
+
+  .reveal-delay-3 {
+    animation-delay: 0.36s;
+  }
+
+  .hero-ken {
+    animation: dove-ken 18s ease-out both;
+  }
+
+  .dialog-backdrop {
+    animation: dove-backdrop-in 180ms ease-out both;
+  }
+
+  .dialog-panel {
+    animation: dove-dialog-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .occasion-ticker {
+    animation: dove-ticker-scroll 42s linear infinite;
+  }
+
+  .occasion-ticker:hover {
+    animation-play-state: paused;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .shadow-dove {
+    box-shadow: 0 18px 40px rgba(11, 61, 46, 0.1);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .editor-input {
+    @apply w-full border border-[#d7e3dd] bg-white px-3 py-3 text-sm text-dove-green outline-none transition;
+  }
+
+  .editor-input:focus {
+    border-color: var(--dove-green);
+    box-shadow: 0 0 0 3px rgba(0, 223, 232, 0.16);
+  }
+}
+
+@keyframes dove-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dove-ken {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes dove-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dove-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dove-ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-delay-1,
+  .reveal-delay-2,
+  .reveal-delay-3,
+  .hero-ken,
+  .dialog-backdrop,
+  .dialog-panel {
+    animation: none;
+  }
+
+  .occasion-ticker {
+  animation: none;
+  width: 100%;
+  }
+
+  .occasion-ticker-group {
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  }
+
+  .occasion-ticker-group[aria-hidden="true"] {
+  display: none;
+  }
+}

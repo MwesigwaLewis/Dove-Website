@@ -1,0 +1,82 @@
+import { getContent, getImages } from "@/lib/contentStore";
+import { PLACEHOLDER_IMAGES } from "@/lib/constants";
+import PageHeader from "@/components/PageHeader";
+import ImagePlaceholder from "@/components/ImagePlaceholder";
+import { Bed, Users, Sparkles, CheckCircle } from "lucide-react";
+
+export default async function AccommodationPage() {
+  const content = await getContent();
+  const images = await getImages();
+  const items = content.accommodation || [
+    "Shared dormitory rooms",
+    "8–12 students per room",
+    "Bunk beds",
+    "Non-self-contained rooms",
+    "Daily cleaning by hostel staff",
+    "Students encouraged to maintain cleanliness",
+  ];
+
+  const features = [
+    { icon: Bed, title: "Bunk Beds", desc: "Sturdy, comfortable bunk beds for all students." },
+    { icon: Users, title: "Shared Rooms", desc: "8–12 students per room, fostering brotherhood." },
+    { icon: Sparkles, title: "Daily Cleaning", desc: "Hostel staff clean rooms daily." },
+  ];
+
+  const accImage = images.accommodation || PLACEHOLDER_IMAGES.accommodation;
+  const dormImage = images.gallery?.[0] || PLACEHOLDER_IMAGES.dormRoom;
+
+  return (
+    <div>
+      <PageHeader
+        title="Accommodation"
+        subtitle="Comfortable shared living spaces designed for rest and community."
+        image={accImage}
+      />
+
+      <section className="py-20 px-4 bg-white">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div>
+              <span className="text-secondary font-semibold text-sm uppercase tracking-wider">
+                Living Spaces
+              </span>
+              <h2 className="text-3xl md:text-4xl font-bold text-darktext mt-3 mb-6">
+                Dormitory Rooms
+              </h2>
+              <p className="text-gray-600 leading-relaxed mb-8 text-lg">
+                Our dormitory rooms are designed to provide a comfortable and communal living experience. Each room is spacious enough to accommodate 8–12 students, promoting friendship, teamwork, and a sense of brotherhood among the boys.
+              </p>
+
+              <ul className="space-y-4">
+                {items.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
+                    <span className="text-gray-700">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="space-y-6">
+              <ImagePlaceholder
+                src={dormImage}
+                alt="Dormitory Room"
+                label={dormImage.includes("unsplash") ? "PLACEHOLDER" : undefined}
+                className="h-72"
+              />
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {features.map((f, idx) => (
+                  <div key={idx} className="bg-background rounded-xl p-5 text-center">
+                    <f.icon className="w-8 h-8 text-primary mx-auto mb-3" />
+                    <h4 className="font-semibold text-darktext text-sm">{f.title}</h4>
+                    <p className="text-gray-500 text-xs mt-1">{f.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+                }

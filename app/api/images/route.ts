@@ -1,0 +1,40 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getImages, updateImages } from "@/lib/contentStore";
+import { verifyToken } from "@/lib/auth";
+
+export async function GET() {
+  try {
+    const images = await getImages();
+    return NextResponse.json({ images });
+  } catch {
+    return NextResponse.json(
+      { error: "Failed to fetch images" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PUT(request: NextRequest) {
+  const token = request.cookies.get("admin_token")?.value;
+
+  if (!token) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const payload = await verifyToken(token);
+  if (!payload) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  try {
+    const newImages = await request.json();
+    await updateImages(newImages);
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("[images] Update failed:", error);
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Failed to update images" },
+      { status: 500 }
+    );
+  }
+}
